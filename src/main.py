@@ -56,6 +56,7 @@ def startup() -> None:
 
 @app.get("/healthz")
 def healthz():
+    raise RuntimeError("boom")
     """Liveness: is THIS process wedged? Must not touch dependencies."""
     return {"status": "ok", "version": VERSION}
 
